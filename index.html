@@ -54,6 +54,9 @@
 
     <!-- Lottie Player for Micro-Animations -->
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body class="bg-velocity-light dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-sans flex flex-col min-h-screen overflow-x-hidden transition-colors duration-300">
@@ -137,7 +140,7 @@
         <!-- ==================== HERO SECTION ==================== -->
         <section id="home" class="relative bg-velocity-dark text-white overflow-hidden min-h-screen flex items-center pt-24 pb-16 md:py-0">
             <!-- Background Image with Overlay -->
-            <div class="absolute inset-0 z-0 parallax" data-speed="0.3">
+            <div class="absolute inset-0 z-0 parallax" data-parallax-hero data-speed="0.3">
                 <img src="https://lh3.googleusercontent.com/p/AF1QipM9cMim0LrHGSxl1BRod_MHvaUB2hQFp9y1WuRi=s1600"
                     alt="Velocity Education Building"
                     class="w-full h-full object-cover opacity-30 transform scale-105 animate-subtle-zoom">
@@ -171,7 +174,7 @@
 
         <!-- Stats Section (Animated Numbers) -->
         <section
-            class="py-12 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 relative z-20 mt-4 md:-mt-12 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-xl scroll-anim fade-up" id="stats-section">
+            class="py-12 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/50 relative z-10 mt-4 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-xl scroll-anim fade-up" id="stats-section">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center px-2">
                 <div class="p-2">
                     <div class="text-3xl sm:text-4xl font-heading font-bold text-velocity-blue dark:text-velocity-yellow mb-1 md:mb-2 flex items-center justify-center">
@@ -204,8 +207,8 @@
         <section id="about" class="py-16 md:py-24 scroll-mt-20">
             <div class="container mx-auto px-4">
                 <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-16 md:mb-20">
-                    <div class="w-full md:w-1/2 scroll-anim fade-right flex justify-center">
-                        <div class="relative parallax w-full max-w-sm md:max-w-none" data-speed="0.1">
+                    <div class="w-full md:w-1/2 scroll-anim fade-right flex justify-center pb-10 pr-8">
+                        <div class="relative w-full max-w-sm md:max-w-none" data-speed="0.1">
                             <img src="https://lh3.googleusercontent.com/p/AF1QipNNUQZy7uenIFznzt6OiaLn3IlMsilhgAyO9Ydf=s1600"
                                 alt="Velocity Education Classroom"
                                 class="rounded-lg shadow-2xl w-full h-auto object-cover aspect-video">
@@ -237,18 +240,19 @@
                     </div>
                 </div>
 
-                <!-- Google Maps Reviews Marquee -->
+                <!-- Google Maps Reviews - Live Embed -->
                 <div class="pt-12 border-t border-slate-200 scroll-anim fade-up">
-                    <div class="text-center mb-10">
-                        <h3
-                            class="font-heading text-2xl font-bold text-slate-800 dark:text-white flex items-center justify-center gap-2">
+                    <div class="text-center mb-8">
+                        <h3 class="font-heading text-2xl font-bold text-slate-800 dark:text-white flex items-center justify-center gap-2">
                             <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
                                 alt="Google" class="w-6 h-6">
-                            What Parents & Students Say
+                            What Parents &amp; Students Say
                         </h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">Live reviews from Google Maps · <a href="https://maps.app.goo.gl/XY1paXyXwGSoBwg38" target="_blank" rel="noopener noreferrer" class="text-velocity-blue hover:underline">View all on Google ↗</a></p>
                     </div>
 
-                    <div class="marquee-container overflow-hidden relative">
+                    <!-- Curated Marquee (hand-picked highlights) -->
+                    <div class="marquee-container overflow-hidden relative mb-8">
                         <!-- Gradient masks for smooth edges -->
                         <div
                             class="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-velocity-light dark:from-slate-900 to-transparent z-10">
@@ -261,11 +265,93 @@
                             <!-- Populated by JS -->
                         </div>
                     </div>
+
+                    <!-- Live Google Maps Business Profile Widget -->
+                    <div class="max-w-4xl mx-auto">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden">
+                            <div class="flex items-center gap-3 px-6 py-4 border-b border-slate-100 dark:border-slate-700">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5">
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Live from Google Maps</span>
+                                <span class="ml-auto flex items-center gap-1 text-sm font-bold text-slate-800 dark:text-slate-100">
+                                    <span class="text-velocity-yellow">★★★★★</span> 4.9
+                                    <span class="text-slate-500 dark:text-slate-400 font-normal ml-1">· Velocity Education, Ambikapur</span>
+                                </span>
+                            </div>
+                            <div class="relative w-full" style="height: 480px;">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.924681220576!2d83.17921887530764!3d23.133326179052065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3989a3c09adfa88d%3A0x7547c017ed3bf43a!2sVelocity%20Education!5e0!3m2!1sen!2sin!4v1716970000001!5m2!1sen!2sin"
+                                    width="100%" height="100%"
+                                    style="border:0;"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Velocity Education Google Maps Reviews">
+                                </iframe>
+                            </div>
+                            <div class="px-6 py-3 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
+                                <span class="text-xs text-slate-400">Reviews update automatically from Google Maps</span>
+                                <a href="https://maps.app.goo.gl/XY1paXyXwGSoBwg38" target="_blank" rel="noopener noreferrer"
+                                    class="text-xs font-semibold text-velocity-blue hover:text-blue-700 flex items-center gap-1 transition">
+                                    <i class="ph ph-star"></i> Leave a review
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ==================== DIRECTOR MESSAGE SECTION ==================== -->
+        <section id="director" class="py-16 md:py-24 bg-velocity-dark text-white scroll-mt-20 relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#FFD700 1px, transparent 1px); background-size: 32px 32px;"></div>
+            <div class="absolute top-0 left-0 w-72 h-72 bg-velocity-yellow/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-velocity-blue/20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-12 scroll-anim fade-up">
+                    <span class="text-velocity-yellow font-semibold tracking-wider text-sm uppercase mb-2 block">Leadership</span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-bold text-white">Message from the Director</h2>
+                </div>
+
+                <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12 scroll-anim fade-up">
+                    <!-- Director Photo -->
+                    <div class="shrink-0 flex flex-col items-center">
+                        <div class="relative">
+                            <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-velocity-yellow shadow-2xl shadow-velocity-yellow/20" id="director-photo-wrapper">
+                                <img id="director-photo-img"
+                                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400&auto=format&fit=crop"
+                                    alt="Director"
+                                    class="w-full h-full object-cover object-top">
+                            </div>
+                            <!-- Badge -->
+                            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-velocity-yellow text-velocity-dark text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                                <i class="ph-fill ph-star"></i> Founder & Director
+                            </div>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <p class="font-heading font-bold text-xl text-white" id="director-name">Dr. Vikram Soni</p>
+                            <p class="text-velocity-yellow text-sm font-medium mt-1" id="director-title">M.Sc., Ph.D. (Physics) | IIT Bombay</p>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="flex-1">
+                        <i class="ph-fill ph-quotes text-velocity-yellow text-5xl opacity-50 mb-4 block"></i>
+                        <p class="text-slate-200 text-lg md:text-xl leading-relaxed italic" id="director-message">
+                            At Velocity Education, our mission is simple — to unlock every student's potential and give them the tools they need to excel. We don't just teach subjects; we build thinkers, problem-solvers, and future leaders. Our commitment to academic excellence, combined with personal mentorship, sets us apart. I invite every aspiring student to join our family and begin their journey to success.
+                        </p>
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="h-px flex-1 bg-velocity-yellow/30"></div>
+                            <span class="text-velocity-yellow font-semibold text-sm tracking-wide">Velocity Education, Ambikapur</span>
+                            <div class="h-px flex-1 bg-velocity-yellow/30"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================== FACULTY SECTION ==================== -->
+
         <section id="faculty" class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-800/20 scroll-mt-20">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-16 scroll-anim fade-up">
@@ -274,71 +360,8 @@
                     <p class="text-slate-600 dark:text-slate-400 mt-4 max-w-2xl mx-auto text-lg">Our faculty comprises highly experienced educators and alumni from India's premier institutes.</p>
                 </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-                    <!-- Faculty 1 -->
-                    <div class="relative group rounded-2xl overflow-hidden shadow-lg scroll-anim fade-up delay-1">
-                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=400&auto=format&fit=crop" alt="Faculty" class="w-full h-80 object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-velocity-dark/90 via-velocity-dark/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
-                            <h3 class="font-heading text-xl font-bold text-white">Rahul Sharma</h3>
-                            <p class="text-velocity-yellow text-sm font-medium mb-3">Senior Physics Faculty</p>
-                            <!-- Glassmorphism Reveal -->
-                            <div class="opacity-0 group-hover:opacity-100 transition duration-500 h-0 group-hover:h-auto overflow-hidden">
-                                <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-white text-xs border border-white/20">
-                                    <p class="mb-1"><i class="ph-fill ph-graduation-cap text-velocity-yellow"></i> IIT Kanpur Alumni</p>
-                                    <p><i class="ph-fill ph-clock text-velocity-yellow"></i> 12+ Years Experience</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Faculty 2 -->
-                    <div class="relative group rounded-2xl overflow-hidden shadow-lg scroll-anim fade-up delay-2">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" alt="Faculty" class="w-full h-80 object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-velocity-dark/90 via-velocity-dark/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
-                            <h3 class="font-heading text-xl font-bold text-white">Priya Singh</h3>
-                            <p class="text-velocity-yellow text-sm font-medium mb-3">Head of Biology</p>
-                            <div class="opacity-0 group-hover:opacity-100 transition duration-500 h-0 group-hover:h-auto overflow-hidden">
-                                <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-white text-xs border border-white/20">
-                                    <p class="mb-1"><i class="ph-fill ph-graduation-cap text-velocity-yellow"></i> AIIMS Delhi</p>
-                                    <p><i class="ph-fill ph-clock text-velocity-yellow"></i> 8+ Years Experience</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Faculty 3 -->
-                    <div class="relative group rounded-2xl overflow-hidden shadow-lg scroll-anim fade-up delay-3">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" alt="Faculty" class="w-full h-80 object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-velocity-dark/90 via-velocity-dark/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
-                            <h3 class="font-heading text-xl font-bold text-white">Anand Kumar</h3>
-                            <p class="text-velocity-yellow text-sm font-medium mb-3">Mathematics Expert</p>
-                            <div class="opacity-0 group-hover:opacity-100 transition duration-500 h-0 group-hover:h-auto overflow-hidden">
-                                <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-white text-xs border border-white/20">
-                                    <p class="mb-1"><i class="ph-fill ph-graduation-cap text-velocity-yellow"></i> NIT Raipur</p>
-                                    <p><i class="ph-fill ph-clock text-velocity-yellow"></i> 15+ Years Experience</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Faculty 4 -->
-                    <div class="relative group rounded-2xl overflow-hidden shadow-lg scroll-anim fade-up delay-4">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop" alt="Faculty" class="w-full h-80 object-cover group-hover:scale-110 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-velocity-dark/90 via-velocity-dark/20 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
-                            <h3 class="font-heading text-xl font-bold text-white">Neha Verma</h3>
-                            <p class="text-velocity-yellow text-sm font-medium mb-3">Chemistry Faculty</p>
-                            <div class="opacity-0 group-hover:opacity-100 transition duration-500 h-0 group-hover:h-auto overflow-hidden">
-                                <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-white text-xs border border-white/20">
-                                    <p class="mb-1"><i class="ph-fill ph-graduation-cap text-velocity-yellow"></i> MSc Chemistry, DU</p>
-                                    <p><i class="ph-fill ph-clock text-velocity-yellow"></i> 10+ Years Experience</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto" id="faculty-grid">
+                    <!-- Populated dynamically by JS from localStorage -->
                 </div>
             </div>
         </section>
@@ -590,42 +613,62 @@
                 <!-- Inquiry Form -->
                 <div>
                     <h3 class="text-white font-heading font-bold text-lg mb-6">Quick Inquiry</h3>
-                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Inquiry sent successfully!');">
+                    <!-- Toast notification -->
+                    <div id="inquiry-toast" class="hidden mb-4 flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all"></div>
+                    <form id="inquiry-form" class="space-y-4">
                         <div>
-                            <input type="text" placeholder="Your Name" required
-                                class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-velocity-blue focus:ring-1 focus:ring-velocity-blue transition">
+                            <input type="text" id="inquiry-name" placeholder="Your Name" required
+                                class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-velocity-blue focus:ring-1 focus:ring-velocity-blue transition">
                         </div>
                         <div>
-                            <input type="tel" placeholder="Phone Number" required
-                                class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-3 text-white focus:outline-none focus:border-velocity-blue focus:ring-1 focus:ring-velocity-blue transition">
+                            <input type="tel" id="inquiry-phone" placeholder="Phone Number" required
+                                class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-velocity-blue focus:ring-1 focus:ring-velocity-blue transition">
                         </div>
                         <div>
-                            <select
+                            <select id="inquiry-course"
                                 class="w-full bg-slate-800 border border-slate-700 rounded px-4 py-3 text-slate-300 focus:outline-none focus:border-velocity-blue focus:ring-1 focus:ring-velocity-blue transition">
                                 <option value="">Select Course</option>
-                                <option value="jee">JEE (Mains + Advanced)</option>
-                                <option value="neet">NEET</option>
-                                <option value="civil">Civil Services</option>
-                                <option value="school">School / Foundation</option>
+                                <option value="JEE (Mains + Advanced)">JEE (Mains + Advanced)</option>
+                                <option value="NEET">NEET</option>
+                                <option value="Civil Services">Civil Services</option>
+                                <option value="School / Foundation">School / Foundation</option>
                             </select>
                         </div>
-                        <button type="submit"
-                            class="w-full bg-velocity-blue text-white font-bold py-3 rounded hover:bg-blue-700 transition shadow-lg">Submit
-                            Inquiry</button>
+                        <button type="submit" id="inquiry-submit"
+                            class="w-full bg-velocity-blue text-white font-bold py-3 rounded hover:bg-blue-700 transition shadow-lg flex items-center justify-center gap-2">
+                            <i class="ph ph-paper-plane-tilt"></i>
+                            Submit Inquiry
+                        </button>
                     </form>
                 </div>
             </div>
 
             <!-- Map & Copyright -->
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="w-full md:w-1/2 h-40 rounded-lg overflow-hidden shadow-xl border border-slate-700">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14660.103213071852!2d83.1812!3d23.1234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDA3JzI0LjIiTiA4M8KwMTAnNTIuMyJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
-                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            <div class="border-t border-slate-800 pt-8">
+                <!-- Map Header -->
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-white font-heading font-bold text-base flex items-center gap-2">
+                        <i class="ph ph-map-pin text-velocity-yellow"></i> Find Us Here
+                    </h3>
+                    <a href="https://maps.app.goo.gl/YRWR65eAaNfkkPBh6" target="_blank" rel="noopener noreferrer"
+                        class="text-xs text-velocity-yellow hover:text-yellow-300 transition flex items-center gap-1 font-medium">
+                        <i class="ph ph-arrow-square-out"></i> Open in Google Maps
+                    </a>
                 </div>
-                <div class="text-sm text-slate-500 text-center md:text-right">
-                    <p>&copy; 2026 Velocity Education Ambikapur. All rights reserved.</p>
-                    <p class="mt-2 text-slate-600">Designed with precision for Excellence</p>
+                <!-- Full-width map -->
+                <div class="w-full h-64 md:h-72 rounded-xl overflow-hidden shadow-2xl border border-slate-700 ring-1 ring-velocity-yellow/20 mb-8">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.924681220576!2d83.17921887530764!3d23.133326179052065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3989a3c09adfa88d%3A0x7547c017ed3bf43a!2sVelocity%20Education!5e0!3m2!1sen!2sin!4v1716970000001!5m2!1sen!2sin"
+                        width="100%" height="100%"
+                        style="border:0;"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Velocity Education Ambikapur Location">
+                    </iframe>
+                </div>
+                <!-- Copyright row -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-2">
+                    <p class="text-sm text-slate-500">&copy; 2026 Velocity Education Ambikapur. All rights reserved.</p>
+                    <p class="text-sm text-slate-600">Designed with precision for Excellence</p>
                 </div>
             </div>
         </div>
