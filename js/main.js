@@ -14,6 +14,34 @@ window.addEventListener('load', () => {
 
 // Main Site Logic
 document.addEventListener('DOMContentLoaded', () => {
+    // --- Secret Admin Shortcut (Idea 2) ---
+    let inputBuffer = '';
+    const secretCode = 'admin';
+    document.addEventListener('keydown', (e) => {
+        // Method A: Ctrl + Shift + A
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            window.location.href = 'admin.html';
+            return;
+        }
+
+        // Method B: Typing 'admin' in sequence anywhere on the screen (outside inputs)
+        if (e.key && e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+            const activeEl = document.activeElement;
+            if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
+                return;
+            }
+            
+            inputBuffer += e.key.toLowerCase();
+            if (inputBuffer.length > secretCode.length) {
+                inputBuffer = inputBuffer.substring(inputBuffer.length - secretCode.length);
+            }
+            if (inputBuffer === secretCode) {
+                window.location.href = 'admin.html';
+            }
+        }
+    });
+
     // --- Theme Toggle Logic ---
     const themeToggleBtn = document.getElementById('theme-toggle');
     if (themeToggleBtn) {
